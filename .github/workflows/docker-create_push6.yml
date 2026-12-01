@@ -14,7 +14,7 @@ jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     env:
-      IMAGE_NAME: shahil004/text_to_sql:v1
+      IMAGE_NAME: shahil004/text_to_sql
 
     steps:
       - name: Checkout Repository
@@ -44,6 +44,6 @@ jobs:
 
       - name: Push Docker Image
         if: github.event_name != 'pull_request'
-        run: docker push "$IMAGE_NAME:v1.0"
+        run: docker push "$IMAGE_NAME:v2.0"
         
 # added
