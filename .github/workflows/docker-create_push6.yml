@@ -14,7 +14,7 @@ jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     env:
-      IMAGE_NAME: shahil004/text_to_sql
+      IMAGE_NAME: arbaz0668/text
 
     steps:
       - name: Checkout Repository
@@ -33,7 +33,7 @@ jobs:
           python -c "import sqlite3; c=sqlite3.connect('uber.db'); result=c.execute('PRAGMA integrity_check').fetchone()[0]; c.close(); print('Database:', result); raise SystemExit(result != 'ok')"
 
       - name: Build Docker Image
-        run: docker build -t "$IMAGE_NAME:v1.0" .
+        run: docker build -t "$IMAGE_NAME:v3" .
 
       - name: Log in to Docker Hub
         if: github.event_name != 'pull_request'
@@ -44,6 +44,6 @@ jobs:
 
       - name: Push Docker Image
         if: github.event_name != 'pull_request'
-        run: docker push "$IMAGE_NAME:v2.0"
+        run: docker push "$IMAGE_NAME:v3"
         
 # added
